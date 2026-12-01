@@ -37,7 +37,9 @@
 <p><button id="tt-connect" class="tt-btn" type="button">Continue with TikTok (OAuth)</button></p>
 <script>
   (function () {
-    var CLIENT_KEY = "sbawhficy7p1jkh525";
+    // Sandbox by default; ?app=producao uses the production app.
+    var PROD = new URLSearchParams(location.search).get("app") === "producao";
+    var CLIENT_KEY = PROD ? "aw46j1cau19awll9" : "sbawhficy7p1jkh525";
     var REDIRECT_URI = "https://benchior-jpg.github.io/historia-shorts-legal/callback.html";
     var SCOPES = "user.info.basic,video.upload,video.publish";
     document.getElementById("tt-connect").addEventListener("click", function () {
