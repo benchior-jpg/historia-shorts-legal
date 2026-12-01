@@ -37,12 +37,11 @@
 <p><button id="tt-connect" class="tt-btn" type="button">Continue with TikTok (OAuth)</button></p>
 <script>
   (function () {
-    var CLIENT_KEY = "aw46j1cau19awll9";
+    var CLIENT_KEY = "sbawhficy7p1jkh525";
     var REDIRECT_URI = "https://benchior-jpg.github.io/historia-shorts-legal/callback.html";
     var SCOPES = "user.info.basic,video.publish,video.upload";
     document.getElementById("tt-connect").addEventListener("click", function () {
-      var a = new Uint8Array(16); crypto.getRandomValues(a);
-      var state = Array.prototype.map.call(a, function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      var state = "historia123";
       try { sessionStorage.setItem("tt_state", state); } catch (e) {}
       var q = new URLSearchParams({ client_key: CLIENT_KEY, scope: SCOPES, response_type: "code", redirect_uri: REDIRECT_URI, state: state });
       window.location.href = "https://www.tiktok.com/v2/auth/authorize/?" + q.toString();
