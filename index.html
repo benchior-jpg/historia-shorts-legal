@@ -33,18 +33,23 @@
 </div>
 
 <h2>Connect your TikTok account</h2>
-<p>The creator authorizes moneyprinter with TikTok Login Kit (OAuth 2.0). Requested scopes: <code>user.info.basic</code> (show the connected account), <code>video.publish</code> and <code>video.upload</code> (upload the creator's own videos via the Content Posting API).</p>
+<p>The creator authorizes moneyprinter with TikTok Login Kit (OAuth 2.0). Requested scopes: <code>user.info.basic</code> (show the connected account), <code>video.upload</code> and <code>video.publish</code> (upload the creator's own videos via the Content Posting API).</p>
 <p><button id="tt-connect" class="tt-btn" type="button">Continue with TikTok (OAuth)</button></p>
 <script>
   (function () {
     var CLIENT_KEY = "sbawhficy7p1jkh525";
     var REDIRECT_URI = "https://benchior-jpg.github.io/historia-shorts-legal/callback.html";
-    var SCOPES = "user.info.basic,video.publish,video.upload";
+    var SCOPES = "user.info.basic,video.upload,video.publish";
     document.getElementById("tt-connect").addEventListener("click", function () {
       var state = "historia123";
       try { sessionStorage.setItem("tt_state", state); } catch (e) {}
-      var q = new URLSearchParams({ client_key: CLIENT_KEY, scope: SCOPES, response_type: "code", redirect_uri: REDIRECT_URI, state: state });
-      window.location.href = "https://www.tiktok.com/v2/auth/authorize/?" + q.toString();
+      var url = "https://www.tiktok.com/v2/auth/authorize/"
+        + "?client_key=" + encodeURIComponent(CLIENT_KEY)
+        + "&scope=" + SCOPES
+        + "&response_type=code"
+        + "&redirect_uri=" + encodeURIComponent(REDIRECT_URI)
+        + "&state=" + encodeURIComponent(state);
+      window.location.href = url;
     });
   })();
 </script>
